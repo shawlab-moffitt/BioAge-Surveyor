@@ -57,6 +57,15 @@ data/wikipathways.js
 
 Human pathway diagrams from WikiPathways (https://github.com/wikipathways/wikipathways-database), CC0 1.0. Converted to a compact form and
 redrawn. Agrawal A, et al. Nucleic Acids Res 2024 (PMID 37941138, doi 10.1093/nar/gkad960).
+Changes also include corrected gene symbols where WikiPathways lists a protein nickname as another gene (for example PDK1 to PDPK1).
+The same file holds a table of NCBI Entrez gene IDs with current symbols, as in EASY-highlite, and the older symbols some cohorts use.
+
+----
+KEGG maps (not included in this repository)
+
+The page reads 13 KEGG maps when opened from the public repository of the Bioconductor package KEGGgraph
+(https://github.com/Accio/KEGGgraph; paper: PMID 19307239), or from files the user opens. KEGG is copyright Kanehisa Laboratories.
+Terms: https://www.kegg.jp/kegg/legal.html. Do not add KEGG files to this repository.
 
 ----
 data/cohort_beataml.js

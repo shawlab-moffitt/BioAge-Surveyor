@@ -86,6 +86,8 @@ Correlates every gene with recorded age (or RNA age), by Spearman or Pearson, wi
 
 Tests every gene of a pathway against survival at four cuts: median, optimal (corrected p), top against bottom third, and top against bottom quarter. Colors show the signed log10 p-value of the Cox model on a WikiPathways signaling diagram (918 human pathways), or as tiles for the pathway being tested.
 
+KEGG maps work the same way. Thirteen maps, most from 2008, are read from the public repository of the Bioconductor package [KEGGgraph](https://github.com/Accio/KEGGgraph) when opened. For current maps, open your own KGML files, or a zip made by `tools/get_kegg_maps.R`. KEGG is copyright Kanehisa Laboratories and its download service is for academic use, so KEGG map files are not stored here and should not be added to this repository. A box that stands for several related genes is colored by the one with the highest average expression, and the table lists them all.
+
 ## Report
 
 Select Add to report beside any figure, table or the Highlite summary, then open Report at the top of the page. Items can be reordered, removed and annotated. The report ends with a summary of the results by cohort, cautions and the methods, and downloads as a Word document or a web page. Sample names are left out of the figures. The report lives in the browser tab until it is downloaded.
@@ -125,6 +127,8 @@ Each PMID was matched to its title, first author and DOI in PubMed on December 3
 - Grambsch PM, Therneau TM. Proportional hazards tests and diagnostics based on weighted residuals. Biometrika 1994;81(3):515-526. Not in PubMed. doi 10.1093/biomet/81.3.515
 - Hothorn T, Lausen B. On the exact distribution of maximally selected rank statistics. Comput Stat Data Anal 2003;43(2):121-137. Not in PubMed. doi 10.1016/S0167-9473(02)00225-6
 - Hänzelmann S, et al. GSVA: gene set variation analysis for microarray and RNA-seq data. BMC Bioinformatics 2013;14:7. PMID [23323831](https://pubmed.ncbi.nlm.nih.gov/23323831/). doi 10.1186/1471-2105-14-7
+- Kanehisa M, Goto S. KEGG: kyoto encyclopedia of genes and genomes. Nucleic Acids Res 2000;28(1):27-30. PMID [10592173](https://pubmed.ncbi.nlm.nih.gov/10592173/). doi 10.1093/nar/28.1.27
+- Kanehisa M, et al. KEGG: biological systems database as a model of the real world. Nucleic Acids Res 2025;53(D1):D672-D677. PMID [39417505](https://pubmed.ncbi.nlm.nih.gov/39417505/). doi 10.1093/nar/gkae909
 - Lee E, et al. Inferring pathway activity toward precise disease classification. PLoS Comput Biol 2008;4(11):e1000217. PMID [18989396](https://pubmed.ncbi.nlm.nih.gov/18989396/). doi 10.1371/journal.pcbi.1000217
 - Li Z, et al. Identification of a 24-gene prognostic signature that improves the European LeukemiaNet risk classification of acute myeloid leukemia: an international collaborative study. J Clin Oncol 2013;31(9):1172-81. PMID [23382473](https://pubmed.ncbi.nlm.nih.gov/23382473/). doi 10.1200/JCO.2012.44.3184
 - Metzeler KH, et al. An 86-probe-set gene-expression signature predicts survival in cytogenetically normal acute myeloid leukemia. Blood 2008;112(10):4193-201. PMID [18716133](https://pubmed.ncbi.nlm.nih.gov/18716133/). doi 10.1182/blood-2008-02-134411
@@ -138,6 +142,7 @@ Each PMID was matched to its title, first author and DOI in PubMed on December 3
 - Vänttinen I, et al. Drivers of clinical resistance to venetoclax and hypomethylating agents in acute myeloid leukemia and strategies for improving efficacy. Hemasphere 2026;10(1):e70282. PMID [41531664](https://pubmed.ncbi.nlm.nih.gov/41531664/). doi 10.1002/hem3.70282
 - Wouters BJ, et al. Double CEBPA mutations, but not single CEBPA mutations, define a subgroup of acute myeloid leukemia with a distinctive gene expression profile that is uniquely associated with a favorable outcome. Blood 2009;113(13):3088-91. PMID [19171880](https://pubmed.ncbi.nlm.nih.gov/19171880/). doi 10.1182/blood-2008-09-179895
 - Yoshihara K, et al. Inferring tumour purity and stromal and immune cell admixture from expression data. Nat Commun 2013;4:2612. PMID [24113773](https://pubmed.ncbi.nlm.nih.gov/24113773/). doi 10.1038/ncomms3612
+- Zhang JD, Wiemann S. KEGGgraph: a graph approach to KEGG PATHWAY in R and bioconductor. Bioinformatics 2009;25(11):1470-1. PMID [19307239](https://pubmed.ncbi.nlm.nih.gov/19307239/). doi 10.1093/bioinformatics/btp167
 
 Data and code sources are listed in `THIRD_PARTY_NOTICES.txt`.
 
