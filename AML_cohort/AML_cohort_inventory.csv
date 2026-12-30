@@ -1,0 +1,29 @@
+cohort,status,assay,patients,with_age,age_median,age_min,age_max,with_usable_OS,deaths,with_response,full_expression_patients,full_expression_age_OS,missing_or_next_step,where
+BeatAML,in package,RNA-seq,805,779.0,62.0,0.0,88.0,773.0,468.0,569.0,613.0,588.0,,GitHub biodev/beataml2.0_data
+TARGET-AML,in package,RNA-seq (31 genes here),2112,693.0,11.0,1.0,29.0,693.0,270.0,693.0,0.0,0.0,"Full matrix is open at GDC/cBioPortal (aml_target_gdc); clinical here covers 693 of 2,112 patients",Zenodo 24932372
+TCGA-LAML,in package,RNA-seq,179,179.0,57.0,18.0,88.0,155.0,95.0,0.0,177.0,153.0,,"Zenodo 15122700, 13341379, 24932372"
+VEN-HMA-2025,in package,"RNA-seq, enriched blasts",113,0.0,,,,113.0,80.0,111.0,74.0,0.0,Age is not in the deposited annotation,Zenodo 17777357
+StJude-AML,in package,RNA-seq (31 genes here),783,776.0,9.4,0.0,23.5,0.0,0.0,0.0,0.0,0.0,Full matrix at cBioPortal (aml_stjude_2024); no survival in that release,Zenodo 24932372
+GSE37642,in package,Affymetrix array,562,562.0,58.0,18.0,85.0,0.0,0.0,0.0,562.0,0.0,Survival needs to be taken from the GEO record,Zenodo 3257786 (GEO reanalysis)
+GSE14468,in package,Affymetrix array,525,525.0,46.0,15.0,77.0,0.0,0.0,0.0,525.0,0.0,,Zenodo 3257786 (GEO reanalysis)
+Shanghai-2025,in package,RNA-seq,361,0.0,,,,0.0,0.0,0.0,361.0,0.0,"Age, OS and EFS are in Supplementary Data 1 of the paper (PMID 40829168); not in the Zenodo deposit",Zenodo 14160480
+GSE10358,in package,Affymetrix array,300,300.0,51.0,18.0,88.0,0.0,0.0,0.0,300.0,0.0,,Zenodo 3257786 (GEO reanalysis)
+GSE15434,in package,Affymetrix array,251,251.0,51.0,17.0,88.0,0.0,0.0,0.0,251.0,0.0,,Zenodo 3257786 (GEO reanalysis)
+GSE12417,in package,Affymetrix array,240,240.0,60.0,17.0,85.0,0.0,0.0,0.0,240.0,0.0,Survival is written in the GEO sample descriptions,Zenodo 3257786 (GEO reanalysis)
+GSE68833,in package,Affymetrix array,183,183.0,58.0,18.0,88.0,0.0,0.0,0.0,183.0,0.0,Same patients as TCGA-LAML,Zenodo 3257786 (GEO reanalysis)
+GSE84334,in package,Affymetrix array,45,45.0,72.0,61.0,85.0,0.0,0.0,0.0,45.0,0.0,,Zenodo 3257786 (GEO reanalysis)
+GSE23025,in package,Affymetrix array,34,34.0,51.0,18.0,68.0,0.0,0.0,0.0,34.0,0.0,,Zenodo 3257786 (GEO reanalysis)
+GSE14479,in package,Affymetrix array,16,16.0,37.0,16.0,72.0,0.0,0.0,0.0,16.0,0.0,,Zenodo 3257786 (GEO reanalysis)
+GSE39363,in package,Affymetrix array,13,13.0,67.0,28.0,80.0,0.0,0.0,0.0,13.0,0.0,,Zenodo 3257786 (GEO reanalysis)
+GSE29883,in package,Affymetrix array,12,12.0,47.5,31.0,60.0,0.0,0.0,0.0,12.0,0.0,,Zenodo 3257786 (GEO reanalysis)
+GSE46819,in package,Affymetrix array,12,12.0,56.0,20.0,77.0,0.0,0.0,0.0,12.0,0.0,,Zenodo 3257786 (GEO reanalysis)
+GSE69565,in package,Affymetrix array,12,12.0,67.5,41.0,81.0,0.0,0.0,0.0,12.0,0.0,,Zenodo 3257786 (GEO reanalysis)
+GSE10258,in package,Affymetrix array,8,8.0,69.0,46.0,95.0,0.0,0.0,0.0,8.0,0.0,,Zenodo 3257786 (GEO reanalysis)
+AMLmap compendium,not obtained,"RNA-seq counts, one pipeline",1224,,,,,,,,,,"Beat AML, TCGA, TARGET, Leucegene and LUMC; adds Leucegene (399) and LUMC (95); OS only for TCGA and TARGET",OSF wq7gx
+E-MTAB-3444 (HOVON),not obtained,Affymetrix array,662,,,,,,,,,,OS and EFS used in published analysis; likely overlaps GSE6891/GSE14468,ArrayExpress E-MTAB-3444
+GSE6891 (HOVON),not obtained,Affymetrix array,461,,,,,,,,,,"Age, OS and EFS reported in published reuse; overlaps GSE14468",GEO GSE6891
+GSE106291 (AMLCG-2008),not obtained,RNA-seq,250,,,,,,,,,,"OS and treatment resistance; 40 patients are from AMLCG-1999, so overlap with GSE37642 is likely",GEO GSE106291
+GSE146173 (AMLCG),not obtained,RNA-seq,246,,,,,,,,,,OS used in published analysis,GEO GSE146173
+Malani 2022 (Helsinki),not obtained,RNA-seq,186,,,,,,,,,,OS and EFS; 163 samples with RNA,"Supplementary files, Cancer Discov 2022"
+GSE71014,not obtained,Expression array,104,,,,,,,,,,OS used in published analysis; age not confirmed,GEO GSE71014
+Wang 2022 pediatric,not obtained,RNA-seq,57,,,,,,,,,,EFS; 48 samples with RNA,GEO GSE192638 and paper supplement

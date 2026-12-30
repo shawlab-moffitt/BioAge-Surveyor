@@ -51,3 +51,35 @@ laml_tcga_pub (TCGA Research Network, N Engl J Med 2013;368:2059-74).
 data/example_tcga_chol.js
 
 TCGA cholangiocarcinoma expression and clinical data from the PATH-SURVEYOR-Suite repository.
+
+----
+data/wikipathways.js
+
+Human pathway diagrams from WikiPathways (https://github.com/wikipathways/wikipathways-database), CC0 1.0. Converted to a compact form and
+redrawn. Agrawal A, et al. Nucleic Acids Res 2024 (doi 10.1093/nar/gkad960).
+
+----
+data/cohort_beataml.js
+
+BeatAML 2.0 (https://github.com/biodev/beataml2.0_data). Bottomly D, et al. Cancer Cell 2022 (doi 10.1016/j.ccell.2022.07.002).
+
+----
+data/cohort_tcga_laml.js
+
+TCGA LAML expression and clinical data (public TCGA data, by way of Zenodo records 15122700, 13341379 and 24932372).
+
+----
+data/cohort_ven_hma.js
+
+Zenodo record 17777357, CC BY 4.0. Vanttinen I, Saad J, et al. Data for "Drivers of Clinical Resistance to Venetoclax and Hypomethylating
+agents in Acute Myeloid Leukemia and Strategies for Improving Efficacy". Changes: Ensembl IDs mapped to symbols, genes measured in one batch
+removed, values stored compactly.
+
+----
+data/cohort_gse37642_*.js, data/cohort_gse12417_*.js, data/cohort_gse14468_hovon.js
+
+Expression: Zenodo record 3257786, CC BY 4.0. Roushangar R, Mias G. "Multi-study reanalysis of 2213 acute myeloid leukemia patients reveals
+age- and sex-dependent gene expression signatures". Changes: split by series, values stored compactly.
+Clinical data for GSE37642 and GSE12417: NCBI GEO records of those series.
+Clinical data for GSE14468: the patient table in https://github.com/SAC-lab-UiT/Endogenous-IL-1-receptor-antagonist-restricts-healthy-and-malignant-myeloproliferation
+(Human data/survData.txt), which combines the GEO record with overall survival. That repository states no license.

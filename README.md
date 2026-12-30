@@ -26,7 +26,7 @@ Under Data, search cBioPortal for cohorts that have both expression and survival
 
 ## The chat
 
-The chat at the bottom of the page can run every analysis here, find and load cohorts, and search papers (Europe PMC), genes (MyGene.info), interactions (STRING), drugs (Open Targets) and trials (ClinicalTrials.gov). It shares its code with EASY-highlite. It can be moved to the right.
+The chat beside the page can run every analysis here, find and load cohorts, and search papers (Europe PMC), genes (MyGene.info), interactions (STRING), drugs (Open Targets) and trials (ClinicalTrials.gov). It shares its code with EASY-highlite. It opens on the right in windows of at least 760 pixels and at the bottom in smaller ones; a button moves it.
 
 It needs a model. OpenAI is preset (`gpt-6-luna`), so only an API key is needed. Claude or a local OpenAI-compatible server also works. The key stays in the tab's memory and is never stored.
 
@@ -55,9 +55,36 @@ Uses the trained models of RNAAgeCalc for 26 tissues and all tissues combined. T
 
 Adjustment divides every gene in a patient by one number. ssGSEA uses only the order of genes within a patient, so its scores do not change. This is also true of the Shiny app. Use GSVA, z-score, PLAGE or a single gene to see the effect of adjustment. Adjusted scores can start to follow purity itself, and the page reports that correlation.
 
-## Examples
+## Built-in cohorts
 
-The page opens on TCGA acute myeloid leukemia: 173 patients with recorded age and overall survival. TCGA bile duct cancer is under Data. In the AML example expression is stored to about 1% precision so the page stays light; use the original files for publication.
+The page opens on TCGA AML. The menu at the top right, and the table under Data, open the others. `index.html?cohort=BeatAML` opens one directly.
+
+| ID | Patients | Deaths | Source |
+| --- | --- | --- | --- |
+| TCGA_AML | 173 | 114 | TCGA, RNA-seq |
+| BeatAML | 438 | 242 | BeatAML 2.0, RNA-seq |
+| GSE37642_U133A | 417 | 308 | AMLCG 1999, array |
+| GSE14468_HOVON | 405 | 261 | HOVON, array, without APL |
+| GSE12417_U133A | 162 | 103 | AMLCG normal karyotype, array |
+| GSE37642_U133Plus2 | 136 | 98 | AMLCG 1999, array |
+| TCGA_LAML | 130 | 78 | TCGA, FPKM; same patients as TCGA_AML |
+| GSE12417_U133Plus2 | 78 | 47 | AMLCG normal karyotype, array |
+| VEN_HMA | 74 | 50 | Venetoclax and HMA, RNA-seq; no recorded age |
+| TCGA_CHOL | 36 | 18 | TCGA bile duct cancer, RNA-seq |
+
+GSE37642 and GSE12417 share patients: 132 on U133A and 55 on Plus 2.0. Each has a column that marks them. Do not count these as independent cohorts. Array values were normalized across studies, so RNA age in years means nothing there. Expression is stored in a compact form; use the source files for publication. The Methods tab describes how each cohort was prepared.
+
+## Highlite
+
+What stands out in the loaded cohort, by fixed rules and without AI: the current score, RNA age across tissues, Hallmark pathways, cell scores and clinical variables against survival, and what to check before trusting it. The idea comes from EASY-highlite.
+
+## Pathway genes
+
+Tests every gene of a pathway against survival at four cuts: median, optimal (corrected p), top against bottom third, and top against bottom quarter. Colors show the signed log10 p-value of the Cox model on a WikiPathways signaling diagram (918 human pathways), or as tiles for the pathway being tested.
+
+## Methods
+
+The Methods tab documents every calculation and data source, and writes a methods paragraph for the analysis on the page.
 
 ## Agreement with R
 
