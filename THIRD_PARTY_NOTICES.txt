@@ -1,0 +1,46 @@
+The BSD 3-Clause license in LICENSE covers the code. The data listed here keep their own terms.
+
+RNA age model coefficients and gene lengths in data/rnaage_*.js come from racpy, the Python release of RNAAgeCalc
+(https://github.com/reese3928/racpy), under this license:
+
+MIT License
+
+Copyright (c) 2020, Xu Ren
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+
+----
+data/deconv.js
+
+ESTIMATE common genes, synonyms and the stromal and immune signatures come from the ESTIMATE R package
+(Yoshihara et al. 2013, https://bioinformatics.mdanderson.org/public-software/estimate/), which is under GPL-2.
+MCP-counter marker genes come from https://github.com/ebecht/MCPcounter/tree/master/Signatures, released under CC0 1.0.
+
+----
+Gene set collections in data/ and index.html
+
+Taken from the PATH-SURVEYOR-Suite repository, which packages MSigDB (https://www.gsea-msigdb.org/gsea/msigdb_license_terms.jsp),
+CellMarker and other collections. MSigDB sets some terms per collection, including KEGG and BioCarta.
+
+----
+data/example_tcga_chol.js
+
+TCGA cholangiocarcinoma expression and clinical data from the PATH-SURVEYOR-Suite repository.
