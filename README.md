@@ -45,7 +45,7 @@ The model receives the cohort name, clinical column and group names with counts,
 
 ## RNA age by tissue
 
-The RNA age by tissue tab runs all 27 RNAAgeCalc models (26 tissues and all tissues) on the loaded patients. It shows a table of how strongly each RNA age follows recorded age (Pearson r with interval, Spearman r, p and adjusted p) and its association with survival, then a survival curve and a scatter plot for every model. The best of 27 models looks better than it is, so choose the tissue from the biology.
+The RNA age by tissue tab runs all 27 RNAAgeCalc models (26 tissues and all tissues) on the loaded patients. It shows a table of how strongly each RNA age follows recorded age (Pearson r with interval, Spearman r, p and adjusted p) and its association with survival, then a survival curve and a scatter plot for every model. Recorded age is the reference: its median and survival result sit at the top of the table, and its curve comes first. It can also be chosen under Test survival against. The best of 27 models looks better than it is, so choose the tissue from the biology.
 
 ## RNA age
 
