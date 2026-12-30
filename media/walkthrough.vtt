@@ -1,0 +1,109 @@
+WEBVTT
+
+00:00.400 --> 00:03.139
+How old does a cancer look from its gene expression,
+
+00:03.139 --> 00:04.930
+and does that matter for survival?
+
+00:05.210 --> 00:08.593
+BioAge-Surveyor, from the Shaw Lab at Moffitt Cancer Center,
+
+00:08.593 --> 00:10.453
+lets you test it in your browser.
+
+00:11.333 --> 00:16.081
+It opens on a public leukemia cohort of 173 patients.
+
+00:16.361 --> 00:19.789
+RNA age is an age estimated from gene expression.
+
+00:20.069 --> 00:23.433
+The page runs 27 models, trained on different tissues,
+
+00:23.433 --> 00:26.798
+and compares each one with the patients' recorded age.
+
+00:27.078 --> 00:30.160
+Here, only one of them clearly follows recorded age,
+
+00:30.160 --> 00:31.702
+and the page tells you so.
+
+00:32.567 --> 00:36.506
+Highlite sums up what stands out, using fixed rules rather than AI.
+
+00:36.786 --> 00:39.090
+It also lists what to check before you trust it.
+
+00:39.370 --> 00:42.151
+One lead here is the interferon alpha response.
+
+00:42.431 --> 00:44.292
+Click it to test it against survival.
+
+00:45.167 --> 00:47.702
+Patients are split into high and low scores,
+
+00:47.702 --> 00:49.835
+and each group gets a survival curve.
+
+00:50.115 --> 00:52.124
+At the median, the evidence is weak.
+
+00:52.404 --> 00:55.724
+Compare the lowest and highest quarters, and it looks much stronger.
+
+00:56.600 --> 00:57.838
+Could age explain it?
+
+00:58.118 --> 01:02.032
+Put the score, age, and sex in one model, and most of the link fades.
+
+01:02.900 --> 01:04.419
+Then try another cohort.
+
+01:04.699 --> 01:07.868
+Ten are built in, and your choice of what to test is kept.
+
+01:08.733 --> 01:14.258
+In BeatAML, with 438 patients, the same score shows no clear difference.
+
+01:14.538 --> 01:16.477
+That's worth knowing before you build on it.
+
+01:17.333 --> 01:18.639
+Other tabs go deeper.
+
+01:18.919 --> 01:21.141
+See which genes rise or fall with age.
+
+01:22.000 --> 01:24.858
+Or open a signaling diagram, where orange genes
+
+01:24.858 --> 01:27.716
+go with higher risk, and blue genes with lower.
+
+01:28.567 --> 01:31.330
+Add any figure to a report, then download it as a
+
+01:31.330 --> 01:34.038
+Word document, with the methods written for you.
+
+01:34.900 --> 01:36.552
+You can load your own cohort too.
+
+01:36.832 --> 01:38.602
+The files stay in your browser tab.
+
+01:39.467 --> 01:42.625
+And if you connect an AI model, the chat can run these
+
+01:42.625 --> 01:45.958
+analyses for you, without sending your expression matrix.
+
+01:46.833 --> 01:49.587
+What you find are associations, not proof of cause.
+
+01:49.867 --> 01:52.085
+So pick a cohort, and see what holds up.

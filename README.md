@@ -37,7 +37,7 @@ The model receives the cohort name, clinical column and group names with counts,
 - Scores: ssGSEA, GSVA, combined z-score, PLAGE, single gene, gene ratio, gene set difference, any numeric clinical column, RNA age
 - Cell types: ESTIMATE stromal, immune and purity scores, and ten MCP-counter populations, each tested against survival
 - Purity adjustment of expression for tumor signal, or for immune and stromal signal
-- Splits: median, quartiles, optimal cut, top and bottom, percentile
+- Splits: median, quartiles, optimal cut, top and bottom, percentile. The page warns when the optimal cut leaves under 10% of patients, or fewer than 5 events, in one group
 - Kaplan-Meier curves with risk table, log-rank test, Cox models, proportional hazards check
 - Joint, interaction, one-at-a-time and subgroup models with forest plots and residuals
 - Ranking of every pathway in a collection by hazard ratio, with adjusted p-values
