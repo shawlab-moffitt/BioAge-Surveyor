@@ -82,6 +82,10 @@ What stands out in the loaded cohort, by fixed rules and without AI: the current
 
 Tests every gene of a pathway against survival at four cuts: median, optimal (corrected p), top against bottom third, and top against bottom quarter. Colors show the signed log10 p-value of the Cox model on a WikiPathways signaling diagram (918 human pathways), or as tiles for the pathway being tested.
 
+## Report
+
+Select Add to report beside any figure, table or the Highlite summary, then open Report at the top of the page. Items can be reordered, removed and annotated. The report ends with a summary of the results by cohort, cautions and the methods, and downloads as a Word document or a web page. Sample names are left out of the figures. The report lives in the browser tab until it is downloaded.
+
 ## Methods
 
 The Methods tab documents every calculation and data source, and writes a methods paragraph for the analysis on the page.
