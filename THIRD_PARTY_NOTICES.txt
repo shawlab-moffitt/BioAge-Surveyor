@@ -41,6 +41,13 @@ Taken from the PATH-SURVEYOR-Suite repository, which packages MSigDB (https://ww
 CellMarker and other collections. MSigDB sets some terms per collection, including KEGG and BioCarta.
 
 ----
+data/example_tcga_aml.js
+
+TCGA acute myeloid leukemia (public TCGA data, 2015-11-01 release). Expression and clinical variables were read from the RTCGA.rnaseq and
+RTCGA.clinical packages (https://github.com/RTCGA; the packages are under GPL-2). Overall survival is from cBioPortal study
+laml_tcga_pub (TCGA Research Network, N Engl J Med 2013;368:2059-74).
+
+----
 data/example_tcga_chol.js
 
 TCGA cholangiocarcinoma expression and clinical data from the PATH-SURVEYOR-Suite repository.

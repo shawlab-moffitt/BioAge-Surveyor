@@ -43,6 +43,10 @@ The model receives the cohort name, clinical column and group names with counts,
 - Ranking of every pathway in a collection by hazard ratio, with adjusted p-values
 - Box plots, heatmaps and scatter plots. Figures save as SVG or PNG, tables as TSV
 
+## RNA age by tissue
+
+The RNA age by tissue tab runs all 27 RNAAgeCalc models (26 tissues and all tissues) on the loaded patients. It shows a table of how strongly each RNA age follows recorded age (Pearson r with interval, Spearman r, p and adjusted p) and its association with survival, then a survival curve and a scatter plot for every model. The best of 27 models looks better than it is, so choose the tissue from the biology.
+
 ## RNA age
 
 Uses the trained models of RNAAgeCalc for 26 tissues and all tissues combined. Test RNA age or age acceleration against survival, or keep it as a clinical variable and adjust a pathway model for it. The models were trained on normal GTEx tissue and expect FPKM. The page shows how well RNA age tracks recorded age in the loaded cohort; check that before interpreting it.
@@ -50,6 +54,10 @@ Uses the trained models of RNAAgeCalc for 26 tissues and all tissues combined. T
 ## Purity adjustment and ssGSEA
 
 Adjustment divides every gene in a patient by one number. ssGSEA uses only the order of genes within a patient, so its scores do not change. This is also true of the Shiny app. Use GSVA, z-score, PLAGE or a single gene to see the effect of adjustment. Adjusted scores can start to follow purity itself, and the page reports that correlation.
+
+## Examples
+
+The page opens on TCGA acute myeloid leukemia: 173 patients with recorded age and overall survival. TCGA bile duct cancer is under Data. In the AML example expression is stored to about 1% precision so the page stays light; use the original files for publication.
 
 ## Agreement with R
 
