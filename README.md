@@ -112,11 +112,34 @@ PLAGE sign is arbitrary in R; here it follows the average expression of the set.
 
 The LINCS L1000 and TCGA gene set collections (load those as GMT).
 
-## Credits
+## References
 
-ESTIMATE: Yoshihara K, et al. Nat Commun 2013;4:2612. MCP-counter: Becht E, et al. Genome Biol 2016;17:218.
+Each PMID was matched to its title, first author and DOI in PubMed on December 30, 2026.
 
-RNAAgeCalc: Ren X, Kuan PF. PLOS ONE 2020;15(8):e0237006. https://doi.org/10.1371/journal.pone.0237006. See `THIRD_PARTY_NOTICES.txt`.
+- Agrawal A, et al. WikiPathways 2024: next generation pathway database. Nucleic Acids Res 2024;52(D1):D679-D689. PMID [37941138](https://pubmed.ncbi.nlm.nih.gov/37941138/). doi 10.1093/nar/gkad960
+- Barbie DA, et al. Systematic RNA interference reveals that oncogenic KRAS-driven cancers require TBK1. Nature 2009;462(7269):108-12. PMID [19847166](https://pubmed.ncbi.nlm.nih.gov/19847166/). doi 10.1038/nature08460
+- Becht E, et al. Estimating the population abundance of tissue-infiltrating immune and stromal cell populations using gene expression. Genome Biol 2016;17(1):218. PMID [27765066](https://pubmed.ncbi.nlm.nih.gov/27765066/). doi 10.1186/s13059-016-1070-5
+- Benjamini Y, Hochberg Y. Controlling the false discovery rate: a practical and powerful approach to multiple testing. J R Stat Soc Series B Stat Methodol 1995;57(1):289-300. Not in PubMed. doi 10.1111/j.2517-6161.1995.tb02031.x
+- Bottomly D, et al. Integrative analysis of drug response and clinical outcome in acute myeloid leukemia. Cancer Cell 2022;40(8):850-864.e9. PMID [35868306](https://pubmed.ncbi.nlm.nih.gov/35868306/). doi 10.1016/j.ccell.2022.07.002
+- Cancer Genome Atlas Research Network. Genomic and epigenomic landscapes of adult de novo acute myeloid leukemia. N Engl J Med 2013;368(22):2059-74. PMID [23634996](https://pubmed.ncbi.nlm.nih.gov/23634996/). doi 10.1056/NEJMoa1301689
+- Grambsch PM, Therneau TM. Proportional hazards tests and diagnostics based on weighted residuals. Biometrika 1994;81(3):515-526. Not in PubMed. doi 10.1093/biomet/81.3.515
+- Hothorn T, Lausen B. On the exact distribution of maximally selected rank statistics. Comput Stat Data Anal 2003;43(2):121-137. Not in PubMed. doi 10.1016/S0167-9473(02)00225-6
+- Hänzelmann S, et al. GSVA: gene set variation analysis for microarray and RNA-seq data. BMC Bioinformatics 2013;14:7. PMID [23323831](https://pubmed.ncbi.nlm.nih.gov/23323831/). doi 10.1186/1471-2105-14-7
+- Lee E, et al. Inferring pathway activity toward precise disease classification. PLoS Comput Biol 2008;4(11):e1000217. PMID [18989396](https://pubmed.ncbi.nlm.nih.gov/18989396/). doi 10.1371/journal.pcbi.1000217
+- Li Z, et al. Identification of a 24-gene prognostic signature that improves the European LeukemiaNet risk classification of acute myeloid leukemia: an international collaborative study. J Clin Oncol 2013;31(9):1172-81. PMID [23382473](https://pubmed.ncbi.nlm.nih.gov/23382473/). doi 10.1200/JCO.2012.44.3184
+- Metzeler KH, et al. An 86-probe-set gene-expression signature predicts survival in cytogenetically normal acute myeloid leukemia. Blood 2008;112(10):4193-201. PMID [18716133](https://pubmed.ncbi.nlm.nih.gov/18716133/). doi 10.1182/blood-2008-02-134411
+- Obermayer AN, et al. PATH-SURVEYOR: pathway level survival enquiry for immuno-oncology and drug repurposing. BMC Bioinformatics 2023;24(1):266. PMID [37380943](https://pubmed.ncbi.nlm.nih.gov/37380943/). doi 10.1186/s12859-023-05393-y
+- Ren X, Kuan PF. RNAAgeCalc: A multi-tissue transcriptional age calculator. PLoS One 2020;15(8):e0237006. PMID [32750074](https://pubmed.ncbi.nlm.nih.gov/32750074/). doi 10.1371/journal.pone.0237006
+- Roushangar R, Mias GI. Multi-study reanalysis of 2,213 acute myeloid leukemia patients reveals age- and sex-dependent gene expression signatures. Sci Rep 2019;9(1):12413. PMID [31455838](https://pubmed.ncbi.nlm.nih.gov/31455838/). doi 10.1038/s41598-019-48872-0
+- Subramanian A, et al. Gene set enrichment analysis: a knowledge-based approach for interpreting genome-wide expression profiles. Proc Natl Acad Sci U S A 2005;102(43):15545-50. PMID [16199517](https://pubmed.ncbi.nlm.nih.gov/16199517/). doi 10.1073/pnas.0506580102
+- Tomfohr J, et al. Pathway level analysis of gene expression using singular value decomposition. BMC Bioinformatics 2005;6:225. PMID [16156896](https://pubmed.ncbi.nlm.nih.gov/16156896/). doi 10.1186/1471-2105-6-225
+- Verhaak RG, et al. Prediction of molecular subtypes in acute myeloid leukemia based on gene expression profiling. Haematologica 2009;94(1):131-4. PMID [18838472](https://pubmed.ncbi.nlm.nih.gov/18838472/). doi 10.3324/haematol.13299
+- Villatoro A, et al. Endogenous IL-1 receptor antagonist restricts healthy and malignant myeloproliferation. Nat Commun 2023;14(1):12. PMID [36596811](https://pubmed.ncbi.nlm.nih.gov/36596811/). doi 10.1038/s41467-022-35700-9
+- Vänttinen I, et al. Drivers of clinical resistance to venetoclax and hypomethylating agents in acute myeloid leukemia and strategies for improving efficacy. Hemasphere 2026;10(1):e70282. PMID [41531664](https://pubmed.ncbi.nlm.nih.gov/41531664/). doi 10.1002/hem3.70282
+- Wouters BJ, et al. Double CEBPA mutations, but not single CEBPA mutations, define a subgroup of acute myeloid leukemia with a distinctive gene expression profile that is uniquely associated with a favorable outcome. Blood 2009;113(13):3088-91. PMID [19171880](https://pubmed.ncbi.nlm.nih.gov/19171880/). doi 10.1182/blood-2008-09-179895
+- Yoshihara K, et al. Inferring tumour purity and stromal and immune cell admixture from expression data. Nat Commun 2013;4:2612. PMID [24113773](https://pubmed.ncbi.nlm.nih.gov/24113773/). doi 10.1038/ncomms3612
+
+Data and code sources are listed in `THIRD_PARTY_NOTICES.txt`.
 
 ## License
 

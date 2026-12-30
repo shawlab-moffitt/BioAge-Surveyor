@@ -31,7 +31,7 @@ SOFTWARE.
 data/deconv.js
 
 ESTIMATE common genes, synonyms and the stromal and immune signatures come from the ESTIMATE R package
-(Yoshihara et al. 2013, https://bioinformatics.mdanderson.org/public-software/estimate/), which is under GPL-2.
+(Yoshihara et al. 2013, PMID 24113773, https://bioinformatics.mdanderson.org/public-software/estimate/), which is under GPL-2.
 MCP-counter marker genes come from https://github.com/ebecht/MCPcounter/tree/master/Signatures, released under CC0 1.0.
 
 ----
@@ -45,7 +45,7 @@ data/example_tcga_aml.js
 
 TCGA acute myeloid leukemia (public TCGA data, 2015-11-01 release). Expression and clinical variables were read from the RTCGA.rnaseq and
 RTCGA.clinical packages (https://github.com/RTCGA; the packages are under GPL-2). Overall survival is from cBioPortal study
-laml_tcga_pub (TCGA Research Network, N Engl J Med 2013;368:2059-74).
+laml_tcga_pub (TCGA Research Network, N Engl J Med 2013;368:2059-74, PMID 23634996).
 
 ----
 data/example_tcga_chol.js
@@ -56,12 +56,12 @@ TCGA cholangiocarcinoma expression and clinical data from the PATH-SURVEYOR-Suit
 data/wikipathways.js
 
 Human pathway diagrams from WikiPathways (https://github.com/wikipathways/wikipathways-database), CC0 1.0. Converted to a compact form and
-redrawn. Agrawal A, et al. Nucleic Acids Res 2024 (doi 10.1093/nar/gkad960).
+redrawn. Agrawal A, et al. Nucleic Acids Res 2024 (PMID 37941138, doi 10.1093/nar/gkad960).
 
 ----
 data/cohort_beataml.js
 
-BeatAML 2.0 (https://github.com/biodev/beataml2.0_data). Bottomly D, et al. Cancer Cell 2022 (doi 10.1016/j.ccell.2022.07.002).
+BeatAML 2.0 (https://github.com/biodev/beataml2.0_data). Bottomly D, et al. Cancer Cell 2022 (PMID 35868306, doi 10.1016/j.ccell.2022.07.002).
 
 ----
 data/cohort_tcga_laml.js
@@ -72,14 +72,14 @@ TCGA LAML expression and clinical data (public TCGA data, by way of Zenodo recor
 data/cohort_ven_hma.js
 
 Zenodo record 17777357, CC BY 4.0. Vanttinen I, Saad J, et al. Data for "Drivers of Clinical Resistance to Venetoclax and Hypomethylating
-agents in Acute Myeloid Leukemia and Strategies for Improving Efficacy". Changes: Ensembl IDs mapped to symbols, genes measured in one batch
+agents in Acute Myeloid Leukemia and Strategies for Improving Efficacy" (paper: PMID 41531664). Changes: Ensembl IDs mapped to symbols, genes measured in one batch
 removed, values stored compactly.
 
 ----
 data/cohort_gse37642_*.js, data/cohort_gse12417_*.js, data/cohort_gse14468_hovon.js
 
 Expression: Zenodo record 3257786, CC BY 4.0. Roushangar R, Mias G. "Multi-study reanalysis of 2213 acute myeloid leukemia patients reveals
-age- and sex-dependent gene expression signatures". Changes: split by series, values stored compactly.
-Clinical data for GSE37642 and GSE12417: NCBI GEO records of those series.
+age- and sex-dependent gene expression signatures" (paper: PMID 31455838). Changes: split by series, values stored compactly.
+Clinical data for GSE37642 and GSE12417: NCBI GEO records of those series (papers: PMID 23382473 and PMID 18716133).
 Clinical data for GSE14468: the patient table in https://github.com/SAC-lab-UiT/Endogenous-IL-1-receptor-antagonist-restricts-healthy-and-malignant-myeloproliferation
-(Human data/survData.txt), which combines the GEO record with overall survival. That repository states no license.
+(Human data/survData.txt), which combines the GEO record with overall survival (paper: PMID 36596811; series papers: PMID 18838472 and PMID 19171880). That repository states no license.
