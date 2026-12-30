@@ -78,6 +78,10 @@ GSE37642 and GSE12417 share patients: 132 on U133A and 55 on Plus 2.0. Each has 
 
 What stands out in the loaded cohort, by fixed rules and without AI: the current score, RNA age across tissues, Hallmark pathways, cell scores and clinical variables against survival, and what to check before trusting it. The idea comes from EASY-highlite.
 
+## Age-associated pathway analysis
+
+Correlates every gene with recorded age (or RNA age), by Spearman or Pearson, with an optional variable to adjust for. Genes are ranked by the correlation and each pathway is tested by preranked enrichment. P-values come from shuffling patients by default, which keeps co-regulated genes together. Shuffling genes, as fgsea does, is available for comparison and gives many more hits. Correlations match R and enrichment scores match fgsea.
+
 ## Pathway genes
 
 Tests every gene of a pathway against survival at four cuts: median, optimal (corrected p), top against bottom third, and top against bottom quarter. Colors show the signed log10 p-value of the Cox model on a WikiPathways signaling diagram (918 human pathways), or as tiles for the pathway being tested.
