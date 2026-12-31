@@ -68,3 +68,4 @@ test('a cut that rests on few patients or few events is flagged', () => {
   assert.deepEqual(E.few(g(50, 50), e(50, 4, 50, 30)), { k: 0, n: 50, N: 100, ev: 4 }, 'under 5 events');
   assert.equal(E.few(g(90, 10), e(90, 40, 10, 5)), null, 'exactly 10% and 5 events is enough');
 });
+test('combined hazard ratios match metafor (REML, Hartung-Knapp)', () => { for (const c of require('./reference_meta.json').cases) { const m = E.meta(c.y, c.se); near([m.mu, m.se, m.lo, m.hi, m.p, m.tau2, m.Q, m.Qp, m.I2, m.plo, m.phi], c.r, 1e-7); near(m.w.reduce((a, b) => a + b), 100, 1e-9); } assert.equal(E.meta([.1], [.1]), null); });

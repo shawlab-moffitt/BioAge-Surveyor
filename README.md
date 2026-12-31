@@ -78,6 +78,17 @@ GSE37642 and GSE12417 share patients: 132 on U133A and 55 on Plus 2.0. Each has 
 
 What stands out in the loaded cohort, by fixed rules and without AI: the current score, RNA age across tissues, Hallmark pathways, cell scores and clinical variables against survival, and what to check before trusting it. The idea comes from EASY-highlite.
 
+## Compare cohorts
+
+A pan-cancer view of one marker. The marker chosen under What to test is calculated and tested separately in each study you select, then shown as a forest plot, survival curves and a table.
+
+- Studies can be the built-in cohorts, your own studies loaded in the tab, and the 32 TCGA PanCancer Atlas cancer types, read from cBioPortal when you ask for them
+- For TCGA, only the genes of the marker are downloaded, so it works for genes, ratios, recorded age, and pathways scored with the combined z-score or PLAGE. Markers that need every gene (ssGSEA, GSVA, RNA age, cell types) need the study loaded on the Data page
+- With three or more studies, hazard ratios are combined with a random-effects model (REML, Hartung-Knapp intervals), overall and by cancer type, with I² and the range expected in a new study
+- Each patient counts once, even when two selected studies share patients
+
+To load several studies, choose all their expression files and clinical tables together on the Data page. They are matched by the samples they share. Studies stay in the tab until it is closed or reloaded, and nothing is uploaded.
+
 ## Age-associated pathway analysis
 
 Correlates every gene with recorded age (or RNA age), by Spearman or Pearson, with an optional variable to adjust for. Genes are ranked by the correlation and each pathway is tested by preranked enrichment. P-values come from shuffling patients by default, which keeps co-regulated genes together. Shuffling genes, as fgsea does, is available for comparison and gives many more hits. Correlations match R and enrichment scores match fgsea.
@@ -118,9 +129,9 @@ node --test
 
 Run this in the top folder. It needs [Node.js](https://nodejs.org) 20 or later and nothing else, and takes about 15 seconds. The tests read the code out of `index.html`, so they check the page as it is published.
 
-- `tests/statistics.test.js`: survival statistics, group tests and splits against R
+- `tests/statistics.test.js`: survival statistics, group tests, splits and the combined hazard ratios against R
 - `tests/scoring.test.js`: pathway scores, RNA age, ESTIMATE, MCP-counter, purity adjustment and enrichment against R, and reading expression files
-- `tests/input.test.js`: clinical tables, web addresses and KEGG files
+- `tests/input.test.js`: clinical tables, matching several files, web addresses and KEGG files
 - `tests/files.test.js`: scripts, links, references, gene sets and the patient and death counts of the built-in cohorts
 
 The R values are in `tests/reference.json`, made by `Rscript tests/reference.R`, and in `tests/reference_age_cells.json`. The tests do not cover drawing, the chat, or reading from cBioPortal and other sites.
@@ -158,6 +169,10 @@ Each PMID was matched to its title, first author and DOI in PubMed on December 3
 - Wouters BJ, et al. Double CEBPA mutations, but not single CEBPA mutations, define a subgroup of acute myeloid leukemia with a distinctive gene expression profile that is uniquely associated with a favorable outcome. Blood 2009;113(13):3088-91. PMID [19171880](https://pubmed.ncbi.nlm.nih.gov/19171880/). doi 10.1182/blood-2008-09-179895
 - Yoshihara K, et al. Inferring tumour purity and stromal and immune cell admixture from expression data. Nat Commun 2013;4:2612. PMID [24113773](https://pubmed.ncbi.nlm.nih.gov/24113773/). doi 10.1038/ncomms3612
 - Zhang JD, Wiemann S. KEGGgraph: a graph approach to KEGG PATHWAY in R and bioconductor. Bioinformatics 2009;25(11):1470-1. PMID [19307239](https://pubmed.ncbi.nlm.nih.gov/19307239/). doi 10.1093/bioinformatics/btp167
+- Cerami E, et al. The cBio cancer genomics portal: an open platform for exploring multidimensional cancer genomics data. Cancer Discov 2012;2(5):401-4. PMID [22588877](https://pubmed.ncbi.nlm.nih.gov/22588877/). doi 10.1158/2159-8290.CD-12-0095
+- Higgins JP, et al. Measuring inconsistency in meta-analyses. BMJ 2003;327(7414):557-60. PMID [12958120](https://pubmed.ncbi.nlm.nih.gov/12958120/). doi 10.1136/bmj.327.7414.557
+- Hoadley KA, et al. Cell-of-Origin Patterns Dominate the Molecular Classification of 10,000 Tumors from 33 Types of Cancer. Cell 2018;173(2):291-304.e6. PMID [29625048](https://pubmed.ncbi.nlm.nih.gov/29625048/). doi 10.1016/j.cell.2018.03.022
+- IntHout J, et al. The Hartung-Knapp-Sidik-Jonkman method for random effects meta-analysis is straightforward and considerably outperforms the standard DerSimonian-Laird method. BMC Med Res Methodol 2014;14:25. PMID [24548571](https://pubmed.ncbi.nlm.nih.gov/24548571/). doi 10.1186/1471-2288-14-25
 
 Data and code sources are listed in `THIRD_PARTY_NOTICES.txt`.
 

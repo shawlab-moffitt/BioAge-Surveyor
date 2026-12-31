@@ -92,3 +92,8 @@ age- and sex-dependent gene expression signatures" (paper: PMID 31455838). Chang
 Clinical data for GSE37642 and GSE12417: NCBI GEO records of those series (papers: PMID 23382473 and PMID 18716133).
 Clinical data for GSE14468: the patient table in https://github.com/SAC-lab-UiT/Endogenous-IL-1-receptor-antagonist-restricts-healthy-and-malignant-myeloproliferation
 (Human data/survData.txt), which combines the GEO record with overall survival (paper: PMID 36596811; series papers: PMID 18838472 and PMID 19171880). That repository states no license.
+
+----
+TCGA PanCancer Atlas studies (not included in this repository)
+
+Read from cBioPortal (https://www.cbioportal.org) when the user asks for them. Hoadley KA, et al. Cell 2018 (PMID 29625048); Cerami E, et al. Cancer Discov 2012 (PMID 22588877).

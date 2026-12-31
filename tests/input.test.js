@@ -61,3 +61,19 @@ test('maps are taken out of a zip, compressed or not, and other files are skippe
   const r = await unzipMaps(f(zip([['m/a.xml', KGML, true], ['m/b.kgml', KGML, false], ['readme.txt', 'x', false], ['__MACOSX/m/._a.xml', 'x', false]]))); assert.deepEqual(r.map(q => q[0]), ['a.xml', 'b.kgml']); assert.ok(r.every(q => q[1] === KGML));
   await assert.rejects(unzipMaps(f(Buffer.alloc(100))), /not a complete zip/);
 });
+
+const loader = () => pageFns(['isNA', 'evt', 'parseTab', 'guess', 'mateOf', 'unitOf', 'joinClin', 'EPS', 'outOf', 'outRows', 'pairUp', 'cmpNorm'], { S: { roles: { event: [] } } });
+test('clinical rows are joined to samples, once each, even when separators differ', () => {
+  const { joinClin } = loader(), t = 'id\tOS_MONTHS\tOS_STATUS\nP-1\t10\t1\nP-1\t99\t0\nP-3\t7\t0\nP-2\t5\t1\nP-9\t6\t1', J = joinClin(t, null, ['P.3', 'P.1', 'P.2']);
+  assert.deepEqual(J.names, ['P-1', 'P-3', 'P-2']); assert.deepEqual(J.col, [1, 0, 2]); assert.throws(() => joinClin(t, null, ['X', 'Y']), /No sample names match/); assert.throws(() => joinClin('id\tage\nA\t5', null, ['A']), /survival time and event/);
+});
+test('outcomes are chosen by kind, with their unit, and rows without one are dropped', () => {
+  const { joinClin, outOf, outRows } = loader(), J = joinClin('id\tPFS_MONTHS\tPFS_STATUS\tOS_MONTHS\tOS_STATUS\tsite\nA\t2\t1\t10\t1\tx\nB\t3\t0\tNA\t0\ty\nC\t4\t1\t12\t0\ty\nD\t6\t0\t20\t1\tx', null, ['A', 'B', 'C', 'D']);
+  assert.deepEqual(outOf(J.roles, 'OS'), { t: 'OS_MONTHS', e: 'OS_STATUS', u: '30.4375' }); assert.equal(outOf(J.roles, 'own').t, 'PFS_MONTHS'); assert.equal(outOf(J.roles, 'DSS'), null);
+  assert.deepEqual(outRows(J, outOf(J.roles, 'OS')), { i: [0, 2, 3], t: [304.375, 365.25, 608.75], e: [1, 0, 1] }); assert.deepEqual(outRows(J, { ...outOf(J.roles, 'PFS'), f: 'site', v: 'y' }).i, [1, 2]);
+});
+test('several files are paired by the samples they share', () => {
+  const { pairUp } = loader(), a = [['id', 'OS_time', 'OS'], ['S1', '4', '1'], ['S2', '5', '0']], b = [['x', 'pid'], ['1', 'T.1'], ['2', 'T.2']], par = [['id', 'SampleName'], ['OS_time', 'SurvivalTime'], ['OS', 'SurvivalID']];
+  assert.deepEqual(pairUp([['Gene', 'T-1', 'T-2'], ['Gene', 'S1', 'S2'], ['Gene', 'Q1']], [a, b], [par]), [{ clin: 1, par: -1 }, { clin: 0, par: 0 }, { clin: -1, par: -1 }]);
+});
+test('TCGA barcodes of one patient are recognized as the same', () => { const { cmpNorm } = loader(); assert.equal(cmpNorm('TCGA-AB-2803-03A'), cmpNorm('TCGA.AB.2803')); assert.notEqual(cmpNorm('TCGA-AB-2803'), cmpNorm('TCGA-AB-2804')); assert.equal(cmpNorm('GSM-1'), 'GSM1'); });
