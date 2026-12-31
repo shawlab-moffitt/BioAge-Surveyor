@@ -1,0 +1,63 @@
+// What people give the page: clinical tables, web addresses and KEGG files. The KEGG map here is invented, not taken from KEGG.
+'use strict';
+const test = require('node:test'), assert = require('node:assert/strict'), zlib = require('zlib'), { pageFns, buf } = require('./helpers.js');
+const at = (href, names, env) => pageFns(names, { location: new URL(href), ...env });
+
+test('clinical tables: tabs, commas inside quotes, comments and a byte order mark', () => {
+  const { parseTab } = pageFns(['parseTab']); assert.deepEqual(parseTab('\uFEFF#note\nid\tage\r\nA\t61\r\n\r\n'), [['id', 'age'], ['A', '61']]);
+  assert.deepEqual(parseTab('id,site\nA,"Tampa, FL"\nB,x'), [['id', 'site'], ['A', 'Tampa, FL'], ['B', 'x']]);
+});
+test('events and missing values are read from the usual spellings', () => {
+  const { evt, isNA } = pageFns(['isNA', 'evt']);
+  for (const v of ['1', '1.0', 'Dead', 'DECEASED', '1:DECEASED', 'yes', 'TRUE']) assert.equal(evt(v), 1, v);
+  for (const v of ['0', 'Alive', 'LIVING', '0:LIVING', 'No', 'censored']) assert.equal(evt(v), 0, v);
+  for (const v of ['', 'NA', 'n/a', 'Unknown', '[Not Available]', '2', 'maybe', null]) assert.ok(Number.isNaN(evt(v)), String(v));
+  assert.equal(isNA('0'), false);
+});
+test('sample, time and event columns are recognized', () => {
+  const { guess } = pageFns(['isNA', 'evt', 'guess']), h = ['age_at_diagnosis', 'Patient', 'OS_MONTHS', 'OS_STATUS', 'TP53_mutation'], r = [['61', 'A', '10.5', '1:DECEASED', '0'], ['50', 'B', '20', '0:LIVING', '1'], ['44', 'C', '7', '0:LIVING', '1']];
+  const q = guess(h, r, ['A', 'B', 'C']); assert.equal(q.sample, 'Patient'); assert.deepEqual(q.time, ['OS_MONTHS']); assert.deepEqual(q.event, ['OS_STATUS']); assert.deepEqual(q.feat, ['age_at_diagnosis', 'TP53_mutation']);
+});
+test('GitHub, Google Sheets and Dropbox links become direct file addresses', () => {
+  const { fixUrl } = at('https://shawlab-moffitt.github.io/BioAge-Surveyor/', ['fixUrl']);
+  assert.equal(fixUrl('https://github.com/lab/repo/blob/main/data/x.txt'), 'https://raw.githubusercontent.com/lab/repo/main/data/x.txt');
+  assert.equal(fixUrl('https://docs.google.com/spreadsheets/d/abc_1/edit#gid=42'), 'https://docs.google.com/spreadsheets/d/abc_1/export?format=tsv&gid=42');
+  assert.equal(fixUrl('https://www.dropbox.com/s/k/x.txt?dl=0'), 'https://dl.dropboxusercontent.com/s/k/x.txt');
+  assert.equal(fixUrl('data/x.txt'), 'https://shawlab-moffitt.github.io/BioAge-Surveyor/data/x.txt');
+  assert.throws(() => fixUrl('http://example.org/x.txt'), /https/); assert.throws(() => fixUrl('javascript:alert(1)'), /https/); assert.throws(() => fixUrl('ftp://example.org/x'), /https/);
+});
+
+// just enough of the browser's XML reader for a KEGG file
+class DOMParser { parseFromString(s) {
+  const mk = (n, a) => ({ localName: n, children: [], getAttribute: k => a[k] ?? null }), top = mk('#', {}), st = [top]; let bad = false;
+  for (const [, end, n, a, self] of s.matchAll(/<(\/?)([A-Za-z]\w*)((?:\s+\w+="[^"]*")*)\s*(\/?)>/g)) { if (end) { if (st.pop()?.localName !== n) bad = true; continue; }
+    const e = mk(n, Object.fromEntries([...a.matchAll(/(\w+)="([^"]*)"/g)].map(m => [m[1], m[2]]))); st.at(-1)?.children.push(e); if (!self) st.push(e); }
+  if (st.length !== 1 || top.children.length !== 1) bad = true; return { documentElement: top.children[0] || mk('none', {}), querySelector: () => bad ? {} : null };
+} }
+const box = (id, name, type, label, x, y, extra = '') => `<entry id="${id}" name="${name}" type="${type}"><graphics name="${label}" x="${x}" y="${y}" type="${type === 'compound' ? 'circle' : 'rectangle'}" width="46" height="17"/>${extra}</entry>`;
+const link = (a, b, ...t) => `<relation entry1="${a}" entry2="${b}" type="PPrel">${t.map(n => `<subtype name="${n}" value="x"/>`).join('')}</relation>`;
+const KGML = `<?xml version="1.0"?>\n<!DOCTYPE pathway SYSTEM "x">\n<!-- Creation date: Mar 3, 2021 10:00:00 +0900 (GMT+9) -->\n<pathway name="path:hsa99999" org="hsa" number="99999" title="Invented map">${
+  box(1, 'hsa:1 hsa:2', 'gene', 'AAA, X1...', 100, 100) + box(2, 'hsa:3', 'gene', 'OLDC', 200, 100) + box(3, 'hsa:4', 'gene', 'DDD', 300, 100) + box(4, 'cpd:C00001', 'compound', 'C00001', 100, 200) + box(5, 'path:hsa00001', 'map', 'Next', 300, 200) + box(6, 'path:hsa99999', 'map', 'TITLE:Invented map', 50, 20)
+  }<entry id="7" name="undefined" type="group"><graphics x="0" y="0" type="rectangle"/><component id="2"/><component id="3"/></entry>${
+  link(1, 2, 'activation', 'phosphorylation') + link(2, 3, 'inhibition') + link(1, 3, 'phosphorylation') + link(1, 7, 'binding/association')}</pathway>`;
+const Z = { id: new Map([['1', ['AAA']], ['2', ['BBB']], ['3', ['NEWC', 'OLDC']], ['4', ['DDD']]]), alt: new Map() };
+const parser = have => pageFns(['kgParse', 'kgRep'], { DOMParser, S: { gset: new Set(have) } });
+
+test('a KEGG map is read into boxes, groups and arrows', () => {
+  const { kgParse } = parser(['AAA', 'BBB', 'NEWC', 'DDD']), o = kgParse(KGML, Z); assert.deepEqual([o.id, o.t, o.org, o.yr], ['hsa99999', 'Invented map', 'hsa', '2021']);
+  assert.deepEqual(o.n.map(n => [n[0], n[6]]), [['AAA', 1], ['OLDC', 1], ['DDD', 1], ['C00001', 4], ['Next', 2]], 'the title box is left out'); assert.deepEqual(o.n[0][7], ['AAA', 'BBB']); assert.equal(o.g.length, 1);
+  assert.deepEqual(o.e.map(e => e[1]), [1, 2, 4, 0], 'activates, inhibits, modifies, binds');
+});
+test('older gene symbols are used when the cohort has them', () => { assert.equal(parser(['OLDC']).kgParse(KGML, Z).n[1][1], 'OLDC'); assert.equal(parser(['NEWC']).kgParse(KGML, Z).n[1][1], 'NEWC'); });
+test('a box with several genes shows the one with the highest average expression', () => { const { kgParse, kgRep } = parser(['AAA', 'BBB']), n = kgRep(kgParse(KGML, Z), new Map([['AAA', { g: 'AAA', m: 2 }], ['BBB', { g: 'BBB', m: 9 }]])).n[0]; assert.equal(n[1], 'BBB'); assert.deepEqual(n[8], ['AAA']); });
+test('a cut-off KEGG file is refused', () => assert.throws(() => parser([]).kgParse(KGML.slice(0, -300), Z), /not a complete KEGG map/));
+
+function zip(files) { const L = [], C = []; let at = 0; for (const [name, body, pack] of files) { const n = Buffer.from(name), raw = Buffer.from(body), d = pack ? zlib.deflateRawSync(raw) : raw, h = Buffer.alloc(30), c = Buffer.alloc(46);
+  h.writeUInt32LE(0x04034b50, 0); h.writeUInt16LE(pack ? 8 : 0, 8); h.writeUInt32LE(d.length, 18); h.writeUInt32LE(raw.length, 22); h.writeUInt16LE(n.length, 26);
+  c.writeUInt32LE(0x02014b50, 0); c.writeUInt16LE(pack ? 8 : 0, 10); c.writeUInt32LE(d.length, 20); c.writeUInt32LE(raw.length, 24); c.writeUInt16LE(n.length, 28); c.writeUInt32LE(at, 42); L.push(h, n, d); C.push(c, n); at += 30 + n.length + d.length; }
+  const c = Buffer.concat(C), e = Buffer.alloc(22); e.writeUInt32LE(0x06054b50, 0); e.writeUInt16LE(files.length, 8); e.writeUInt16LE(files.length, 10); e.writeUInt32LE(c.length, 12); e.writeUInt32LE(at, 16); return Buffer.concat([...L, c, e]); }
+test('maps are taken out of a zip, compressed or not, and other files are skipped', async () => {
+  const { unzipMaps } = pageFns(['unzipMaps']), f = b => ({ name: 'maps.zip', arrayBuffer: async () => buf(b) });
+  const r = await unzipMaps(f(zip([['m/a.xml', KGML, true], ['m/b.kgml', KGML, false], ['readme.txt', 'x', false], ['__MACOSX/m/._a.xml', 'x', false]]))); assert.deepEqual(r.map(q => q[0]), ['a.xml', 'b.kgml']); assert.ok(r.every(q => q[1] === KGML));
+  await assert.rejects(unzipMaps(f(Buffer.alloc(100))), /not a complete zip/);
+});

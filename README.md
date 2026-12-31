@@ -110,6 +110,21 @@ Checked on the TCGA cholangiocarcinoma example against GSVA 2.4.9, survival 3.8.
 
 PLAGE sign is arbitrary in R; here it follows the average expression of the set. For count input, symbols are matched to gene lengths with an msigdbr symbol table in place of org.Hs.eg.db, so a few genes can differ from the package.
 
+## Tests
+
+```
+node --test
+```
+
+Run this in the top folder. It needs [Node.js](https://nodejs.org) 20 or later and nothing else, and takes about 15 seconds. The tests read the code out of `index.html`, so they check the page as it is published.
+
+- `tests/statistics.test.js`: survival statistics, group tests and splits against R
+- `tests/scoring.test.js`: pathway scores, RNA age, ESTIMATE, MCP-counter, purity adjustment and enrichment against R, and reading expression files
+- `tests/input.test.js`: clinical tables, web addresses and KEGG files
+- `tests/files.test.js`: scripts, links, references, gene sets and the patient and death counts of the built-in cohorts
+
+The R values are in `tests/reference.json`, made by `Rscript tests/reference.R`, and in `tests/reference_age_cells.json`. The tests do not cover drawing, the chat, or reading from cBioPortal and other sites.
+
 ## Not included
 
 The LINCS L1000 and TCGA gene set collections (load those as GMT).
