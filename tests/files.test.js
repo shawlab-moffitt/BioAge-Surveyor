@@ -3,9 +3,9 @@
 const test = require('node:test'), assert = require('node:assert/strict'), fs = require('fs'), path = require('path'), vm = require('vm');
 const { ROOT, HTML, file, read, pageData, pageFns, worker, packs, text, rows, embedded } = require('./helpers.js');
 
-test('every script parses', () => { const S = [...HTML.matchAll(/<script>([\s\S]*?)<\/script>/g)]; assert.ok(S.length); S.forEach((m, i) => new vm.Script(m[1], { filename: `index.html script ${i + 1}` })); new vm.Script(read('chat.js'), { filename: 'chat.js' }); });
+test('every script parses', () => { const S = [...HTML.matchAll(/<script>([\s\S]*?)<\/script>/g)]; assert.ok(S.length); S.forEach((m, i) => new vm.Script(m[1], { filename: `index.html script ${i + 1}` })); for (const f of ['chat.js', 'refs.js']) new vm.Script(read(f), { filename: f }); });
 test('files that the page and README link to are in the repository', () => {
-  const L = [...HTML.matchAll(/\b(?:src|href|poster)="((?:media|tools|data)\/[^"$]+|chat\.js)"/g), ...read('README.md').matchAll(/\]\((?!https?:|#|mailto:)([^)#\s]+)/g)].map(m => m[1]); assert.ok(L.includes('chat.js'));
+  const L = [...HTML.matchAll(/\b(?:src|href|poster)="((?:media|tools|data)\/[^"$]+|(?:chat|refs)\.js)"/g), ...read('README.md').matchAll(/\]\((?!https?:|#|mailto:)([^)#\s]+)/g)].map(m => m[1]); assert.ok(L.includes('chat.js') && L.includes('refs.js'));
   for (const f of new Set(L)) assert.ok(fs.existsSync(file(f)), `${f} is linked but missing`);
 });
 test('no element id is used twice', () => { const I = [...HTML.replace(/<script>[\s\S]*?<\/script>/g, '').matchAll(/\sid="([^"]+)"/g)].map(m => m[1]), d = I.filter((x, i) => I.indexOf(x) !== i); assert.deepEqual(d, []); });
@@ -31,3 +31,6 @@ test('the copy of EASY-Pickings has a card for every set', () => {
   const { epGmt, epCards } = pageFns(['epGmt', 'epCards']), P = packs('easypickings'), R = epGmt(text(P.ep_gmt)), C = epCards(text(P.ep_cards)); assert.ok(R.length >= 14); assert.match(text(P.ep_version).trim(), /^\d+(\.\d+)+$/);
   for (const [n, ...g] of R) { assert.ok(g.length >= 5, n); assert.ok(g.every(x => /^[A-Z0-9][\w.-]*$/i.test(x)), n + ' gene symbols'); const c = C.get(n); for (const k of ['id', 'means', 'other_causes', 'cannot_tell', 'status', 'measured_in']) assert.ok(c?.[k], `${n} has no ${k}`); assert.equal(c.species, 'human', n); }
 });
+
+test('the chat has its citation checker', () => { const c = vm.createContext({}); vm.runInContext(read('refs.js') + ';this.R=Refs', c); const f = c.R.find('Tan et al. 2017 (PMID 28285833) agrees. Smith et al. (2020) does not.'); assert.equal(f.ids[0].id, '28285833'); assert.equal(f.bare[0].name, 'Smith'); });
+test('paper search in the chat fills the list that citations are checked against', () => { const c = read('chat.js'); assert.match(c, /const papers = new Map\(\)/); assert.ok(c.indexOf('const papers') < c.indexOf('papers.set(')); });

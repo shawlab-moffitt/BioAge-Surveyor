@@ -97,3 +97,10 @@ test('EASY-Pickings: sets, cards and direction', () => {
   for (const [n, d] of [['X_8H_DN_FROM_MOUSE', 1], ['X_8H_UP', 0], ['X_TIME_0hr_2hrNC_8hrDN_16hrNC', 1], ['X_TIME_0hr_2hrUP_8hrDN', 0], ['X_TIME_GRADUAL_DN_FROM_MOUSE', 1], ['X_DNA_REPAIR', 0]]) assert.equal(epDown(n), !!d, n);
   const L = ['TAN2017_TCELL_ACTIVATION_8H_UP_FROM_MOUSE', 'TAN2017_TCELL_TIME_0hr_2hrNC_8hrUP_16hrUP_FROM_MOUSE']; assert.deepEqual(L.map(n => epShort(n, L)), ['ACTIVATION 8H UP', '2hrNC 8hrUP 16hrUP']); assert.equal(epShort(L[0], [...L, 'LEE2020_BCELL_X_UP']), 'TCELL ACTIVATION 8H UP');
 });
+
+test('the links of a diagram are read as words for the chat', () => {
+  const { wpLinks } = pageFns(['wpLinks']), n = (l, x, y, k = 1) => [l, k === 1 ? l : '', x, y, 40, 20, k];
+  const o = { n: [n('A', 0, 0), n('B1', 200, 0), n('B2', 200, 30), n('Drug', 0, 200, 3)], g: [[170, -20, 60, 70, 0], [900, 900, 10, 10, 0]], e: [[[20, 0, 170, 15], 1, 0, 0, 0], [[0, 190, 0, 10], 2, 0, 1, 0], [[180, 30, 20, 0], 0, 1, 0, 0], [[500, 500, 600, 600], 1, 0, 0, 0]] };
+  assert.deepEqual([...wpLinks(o)], ['A activates B1/B2', 'Drug inhibits A (indirect)', 'A activates B2'], 'groups, dashes, reversed arrows, and lines that touch nothing');
+});
+test('a chat answer becomes report paragraphs', () => { const { ansParas } = pageFns(['ansParas']); assert.deepEqual(ansParas('## Result\n\n**SOS2** is lower.\n- HR 0.50\n1. next'), [['h', 'Result'], ['p', 'SOS2 is lower.'], ['li', 'HR 0.50'], ['li', '1. next']]); });

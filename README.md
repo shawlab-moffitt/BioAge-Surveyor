@@ -30,7 +30,9 @@ The chat beside the page can run every analysis here, find and load cohorts, and
 
 It needs a model. OpenAI is preset (`gpt-6-luna`), so only an API key is needed. Claude or a local OpenAI-compatible server also works. The key stays in the tab's memory and is never stored.
 
-The model receives the cohort name, clinical column and group names with counts, gene and pathway names, and summary statistics. The expression matrix, patient rows and sample names are never sent. "What was sent and run" under each answer shows everything. Answers can be wrong.
+The chat knows which tab is open and can read its results, so "explain this diagram" works. For a WikiPathways or KEGG diagram it also gets the genes, drugs and links drawn on it. Reading a tab does not change it.
+
+The model receives the cohort name, the open tab and its results, clinical column and group names with counts, gene and pathway names, and summary statistics. The expression matrix, patient rows and sample names are never sent. "What was sent and run" under each answer shows everything. Answers can be wrong.
 
 ## What it does
 
