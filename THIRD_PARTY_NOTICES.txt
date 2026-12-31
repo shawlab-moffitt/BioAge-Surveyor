@@ -41,6 +41,12 @@ Taken from the PATH-SURVEYOR-Suite repository, which packages MSigDB (https://ww
 CellMarker and other collections. MSigDB sets some terms per collection, including KEGG and BioCarta.
 
 ----
+data/easypickings.js
+
+Human gene sets and cards of EASY-Pickings version 0.2 (https://github.com/shawlab-moffitt/EASY-Pickings), unchanged and compressed.
+Derived from Tan et al. 2017 (PMID 28285833). The page reads newer versions from that repository when it can.
+
+----
 data/example_tcga_aml.js
 
 TCGA acute myeloid leukemia (public TCGA data, 2015-11-01 release). Expression and clinical variables were read from the RTCGA.rnaseq and

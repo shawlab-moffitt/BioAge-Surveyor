@@ -26,3 +26,8 @@ test('no KEGG files and no keys are in the site', () => {
   const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => /^(\.git|AML_cohort|node_modules|tests|media|data)$/.test(e.name) ? [] : e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
   for (const f of walk(ROOT)) { const n = path.relative(ROOT, f); assert.ok(!/\.kgml$/i.test(f), n); if (fs.statSync(f).size > 5e6) continue; const s = fs.readFileSync(f, 'latin1'); assert.ok(!/<pathway name="path:/.test(s), `${n} holds a KEGG map`); assert.ok(!/\b(sk-ant-[\w-]{20,}|sk-(proj-)?[A-Za-z0-9]{32,}|AIza[\w-]{35}|gh[pousr]_[A-Za-z0-9]{36})/.test(s), `${n} seems to hold a key`); }
 });
+
+test('the copy of EASY-Pickings has a card for every set', () => {
+  const { epGmt, epCards } = pageFns(['epGmt', 'epCards']), P = packs('easypickings'), R = epGmt(text(P.ep_gmt)), C = epCards(text(P.ep_cards)); assert.ok(R.length >= 14); assert.match(text(P.ep_version).trim(), /^\d+(\.\d+)+$/);
+  for (const [n, ...g] of R) { assert.ok(g.length >= 5, n); assert.ok(g.every(x => /^[A-Z0-9][\w.-]*$/i.test(x)), n + ' gene symbols'); const c = C.get(n); for (const k of ['id', 'means', 'other_causes', 'cannot_tell', 'status', 'measured_in']) assert.ok(c?.[k], `${n} has no ${k}`); assert.equal(c.species, 'human', n); }
+});

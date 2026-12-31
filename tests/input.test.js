@@ -89,3 +89,11 @@ test('BEACON: a survival event coded the wrong way round is corrected, and a rig
   const o = zFix(make('0', '1', ['NA', 'NA'])); assert.equal(o.flip, false, 'no description, no change'); assert.match(o.par, /DSS\.time_Days\tSurvivalTime/);
 });
 test('BEACON: the index covers each file', () => { const S = require('./helpers.js').pageData('ZS'), n = { GSE13507: 199, GSE31684: 72, GSE32894: 174, GSE48075: 116, GSE48276: 55, GSE69795: 14, GSE70691: 11, IMvigor210: 194, BCAN: 53 }; for (const z of S) assert.equal(z.ix.split('|').length, n[z.id], z.id); });
+
+test('EASY-Pickings: sets, cards and direction', () => {
+  const { epGmt, epCards, epDown, epShort } = pageFns(['epGmt', 'epCards', 'epDown', 'epShort']);
+  assert.deepEqual(epGmt('A_UP\tEP-H-1 v1 draft; what?\tIL2\tMYC\tMYC\r\n\nB_DN\tabout\n<html>\tx\ty\n'), [['A_UP', 'IL2', 'MYC']], 'the description is not a gene, and other text is ignored');
+  const c = epCards('name\tid\tmeans\nA_UP\tEP-H-1\tMore of A\n'); assert.equal(c.get('A_UP').means, 'More of A'); assert.equal(c.get('A_UP').id, 'EP-H-1');
+  for (const [n, d] of [['X_8H_DN_FROM_MOUSE', 1], ['X_8H_UP', 0], ['X_TIME_0hr_2hrNC_8hrDN_16hrNC', 1], ['X_TIME_0hr_2hrUP_8hrDN', 0], ['X_TIME_GRADUAL_DN_FROM_MOUSE', 1], ['X_DNA_REPAIR', 0]]) assert.equal(epDown(n), !!d, n);
+  const L = ['TAN2017_TCELL_ACTIVATION_8H_UP_FROM_MOUSE', 'TAN2017_TCELL_TIME_0hr_2hrNC_8hrUP_16hrUP_FROM_MOUSE']; assert.deepEqual(L.map(n => epShort(n, L)), ['ACTIVATION 8H UP', '2hrNC 8hrUP 16hrUP']); assert.equal(epShort(L[0], [...L, 'LEE2020_BCELL_X_UP']), 'TCELL ACTIVATION 8H UP');
+});

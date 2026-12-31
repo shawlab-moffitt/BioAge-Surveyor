@@ -55,6 +55,16 @@ Uses the trained models of RNAAgeCalc for 26 tissues and all tissues combined. T
 
 Adjustment divides every gene in a patient by one number. ssGSEA uses only the order of genes within a patient, so its scores do not change. This is also true of the Shiny app. Use GSVA, z-score, PLAGE or a single gene to see the effect of adjustment. Adjusted scores can start to follow purity itself, and the page reports that correlation.
 
+## Gene sets from EASY-Pickings
+
+[EASY-Pickings](https://github.com/shawlab-moffitt/EASY-Pickings) is a choice in every collection menu: Pathway under What to test, Pathway ranking, and Age-associated pathway analysis. A set chosen there also works in Compare cohorts, Clinical models, Pathway genes and the other views, like any other pathway.
+
+- The human sets are read from the `main` branch on GitHub, so a new version there appears here without changing this repository. The page needs `exports/EASY-Pickings.human.gmt`, `exports/EASY-Pickings.cards.tsv` and `VERSION` to keep their names and columns
+- When GitHub cannot be reached, and inside Claude, the copy in `data/easypickings.js` (version 0.2) is used. The page says which one it is showing
+- The card of the chosen set is shown beside it: what it means, what else could cause it, what it cannot tell, and whether it is a draft or was measured in mouse. The chat reads the same cards
+- For a set of genes that go down, a high score means less of what the set describes. A button scores UP minus DN where both exist
+- The version, source paper and draft status go into the methods text and the report
+
 ## Built-in cohorts
 
 The page opens on TCGA AML. The menu at the top right, and the table under Data, open the others. `index.html?cohort=BeatAML` opens one directly.
