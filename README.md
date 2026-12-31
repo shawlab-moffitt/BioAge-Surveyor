@@ -86,6 +86,8 @@ A pan-cancer view of one marker. The marker chosen under What to test is calcula
 - For TCGA, only the genes of the marker are downloaded, so it works for genes, ratios, recorded age, and pathways scored with the combined z-score or PLAGE. Markers that need every gene (ssGSEA, GSVA, RNA age, cell types) need the study loaded on the Data page
 - Nine bladder cancer studies with survival are read live from [BEACON](https://github.com/shawlab-moffitt/BEACON) on Zenodo (see below)
 - With three or more studies, hazard ratios are combined with a random-effects model (REML, Hartung-Knapp intervals), overall and by cancer type, with I² and the range expected in a new study
+- Each survival curve ends with the follow-up of its study. One shared time axis is available as an option
+- Follow-up can be limited to a number of years in every study. Patients followed for longer are censored at that time, in the curves, hazard ratios and combined result
 - Each patient counts once, even when two selected studies share patients
 
 ### Bladder cancer studies from BEACON

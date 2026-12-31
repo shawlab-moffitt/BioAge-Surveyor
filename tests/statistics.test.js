@@ -1,6 +1,6 @@
 // The statistics engine against R (survival, survminer and base stats), and against cases worked out by hand.
 'use strict';
-const test = require('node:test'), assert = require('node:assert/strict'), { E, near, nearP, example } = require('./helpers.js');
+const test = require('node:test'), assert = require('node:assert/strict'), { E, near, nearP, example, pageFns } = require('./helpers.js');
 const ref = require('./reference.json'), X = example(), SETS = Object.keys(ref).filter(k => k.startsWith('HALLMARK_'));
 const pick = (a, I) => I.map(i => a[i]), and = (a, b) => a.map((v, i) => v * b[i]);
 
@@ -69,3 +69,10 @@ test('a cut that rests on few patients or few events is flagged', () => {
   assert.equal(E.few(g(90, 10), e(90, 40, 10, 5)), null, 'exactly 10% and 5 events is enough');
 });
 test('combined hazard ratios match metafor (REML, Hartung-Knapp)', () => { for (const c of require('./reference_meta.json').cases) { const m = E.meta(c.y, c.se); near([m.mu, m.se, m.lo, m.hi, m.p, m.tau2, m.Q, m.Qp, m.I2, m.plo, m.phi], c.r, 1e-7); near(m.w.reduce((a, b) => a + b), 100, 1e-9); } assert.equal(E.meta([.1], [.1]), null); });
+
+test('a follow-up limit censors at the limit, and Cox then matches R', () => {
+  const { cmpCap } = pageFns(['cmpCap']), y = 365.25, h = cmpCap([100, 2 * y, 2 * y + 1, 3000], [1, 1, 1, 0], 2);
+  assert.deepEqual(h, { t: [100, 2 * y, 2 * y, 2 * y], e: [1, 1, 0, 0] }, 'an event exactly at the limit still counts'); assert.deepEqual(cmpCap([5], [1], 0), { t: [5], e: [1] }, 'no limit');
+  // coxph(Surv(pmin(time, 730.5), ifelse(time > 730.5, 0, ev)) ~ (s > median(s))) with the ssGSEA score of hypoxia
+  const { t, e } = cmpCap(X.time, X.event, 2), f = E.cox([E.split(ref.HALLMARK_HYPOXIA.ssgsea, 'median').g], t, e); assert.equal(e.reduce((a, b) => a + b), 13); near([f.hr[0], f.lo[0], f.hi[0], f.lrt[2]], [3.36099018447, 1.02072679939, 11.0668741399, 0.0362316015664], 1e-6);
+});
