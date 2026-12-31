@@ -97,3 +97,10 @@ Clinical data for GSE14468: the patient table in https://github.com/SAC-lab-UiT/
 TCGA PanCancer Atlas studies (not included in this repository)
 
 Read from cBioPortal (https://www.cbioportal.org) when the user asks for them. Hoadley KA, et al. Cell 2018 (PMID 29625048); Cerami E, et al. Cancer Discov 2012 (PMID 22588877).
+
+----
+BEACON bladder cancer studies (not included in this repository)
+
+Read from Zenodo record 15650271 (https://doi.org/10.5281/zenodo.15650271) when the user asks for them. Shaw T, Grass GD. "BEACON Resource Batch 1", CC BY 4.0.
+index.html holds a short index of gene names that marks where each gene is in those files. Changes when read: the survival event of GSE48075, GSE48276 and
+GSE70691 is reversed, because it disagrees with the outcome description in the same files.

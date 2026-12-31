@@ -77,3 +77,15 @@ test('several files are paired by the samples they share', () => {
   assert.deepEqual(pairUp([['Gene', 'T-1', 'T-2'], ['Gene', 'S1', 'S2'], ['Gene', 'Q1']], [a, b], [par]), [{ clin: 1, par: -1 }, { clin: 0, par: 0 }, { clin: -1, par: -1 }]);
 });
 test('TCGA barcodes of one patient are recognized as the same', () => { const { cmpNorm } = loader(); assert.equal(cmpNorm('TCGA-AB-2803-03A'), cmpNorm('TCGA.AB.2803')); assert.notEqual(cmpNorm('TCGA-AB-2803'), cmpNorm('TCGA-AB-2804')); assert.equal(cmpNorm('GSM-1'), 'GSM1'); });
+
+const bea = () => pageFns(['zBlocks', 'zRow', 'zFix']);
+test('BEACON: a gene is looked for in the right part of a sorted file, then beside it', () => {
+  const { zBlocks, zRow } = bea(), ix = '7A5|BAX|CD8A|KRT5'; assert.deepEqual(zBlocks(ix, 'CD4', 'x'), [1, 2, 0]); assert.deepEqual(zBlocks(ix, 'CD8A', 'x'), [2, 3, 1]); assert.deepEqual(zBlocks(ix, 'ZZZ3', 'x'), [3, 2]);
+  assert.deepEqual(zRow('8\t9\n"CD4"\t1.5\t2\r\n"CD40"\t3\t4', 'CD4', false), [1.5, 2]); assert.equal(zRow('CD4\t1\nCD40\t3', 'CD4', false), null, 'the first line of a part may be cut'); assert.deepEqual(zRow('CD4\t1\nCD40\t3', 'CD4', true), [1]);
+});
+test('BEACON: a survival event coded the wrong way round is corrected, and a right one is left alone', () => {
+  const { zFix } = bea(), make = (a, b, w) => [['OrigMetaID_JD', 'OS', 'DSS', 'OS.time_Days', 'clinical_outcome_JD'], ...Array.from({ length: 12 }, (_, i) => ['S' + i, i % 3 ? a : b, i % 3 ? a : i === 3 ? a : b, String(100 + i), i % 3 ? w[0] : w[1]])], ev = o => o.clin.split('\n').slice(1).map(l => l.split('\t')[1]).join('');
+  for (const w of [['alive w/o disease', 'dead from disease'], ['Censored', 'Uncensored']]) { const wrong = zFix(make('1', '0', w)), right = zFix(make('0', '1', w)); assert.equal(wrong.flip, true); assert.equal(right.flip, false); assert.equal(ev(wrong), ev(right)); assert.equal(ev(right), '100100100100'); }
+  const o = zFix(make('0', '1', ['NA', 'NA'])); assert.equal(o.flip, false, 'no description, no change'); assert.match(o.par, /DSS\.time_Days\tSurvivalTime/);
+});
+test('BEACON: the index covers each file', () => { const S = require('./helpers.js').pageData('ZS'), n = { GSE13507: 199, GSE31684: 72, GSE32894: 174, GSE48075: 116, GSE48276: 55, GSE69795: 14, GSE70691: 11, IMvigor210: 194, BCAN: 53 }; for (const z of S) assert.equal(z.ix.split('|').length, n[z.id], z.id); });
